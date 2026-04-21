@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hàng hóa – QuickMart POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🏪</div>
+                <div>
+                    <span>QuickMart</span>
+                    <small>CONVENIENCE STORE</small>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-label">Chính</div>
+            <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="products.html" class="active"><span class="nav-icon">📥</span> Products</a>
+            <a href="pos.html"><span class="nav-icon">🛒</span> Bán hàng (POS)</a>
+            <a href="history.html"><span class="nav-icon">🧾</span> Lịch sử hóa đơn</a>
+            <div class="nav-label" style="margin-top:8px;">Báo cáo</div>
+            <a href="#"><span class="nav-icon">📈</span> Doanh thu</a>
+            <a href="#"><span class="nav-icon">📉</span> Tồn kho</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="index.html"><span class="nav-icon">🚪</span> Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px;">
+            <div>
+                <h1 style="font-size:22px; font-weight:800;">📦 Nhập hàng</h1>
+                <p style="color:var(--text-muted); font-size:13px; margin-top:3px;">Tháng này · Chi nhánh Trung tâm</p>
+            </div>
+        </div>
+
+        <div class="page-layout">
+            <!-- Filter col -->
+            <div class="filter-col">
+                <div class="filter-panel">
+                    <div class="filter-panel-header">🔽 Bộ lọc</div>
+
+                    <div class="filter-section">
+                        <div class="filter-section-title">Chi nhánh</div>
+                        <div style="background:#e8f0fe; border:1px solid #1a73e8; color:#1a73e8; padding:5px 10px; border-radius:6px; font-size:12px; font-weight:700;">
+                            Chi nhánh Trung tâm ×
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-section-title">Trạng thái</div>
+                        <label class="filter-option"><input type="checkbox" checked> Phiếu tạm</label>
+                        <label class="filter-option"><input type="checkbox" checked> Đã nhập hàng</label>
+                        <label class="filter-option"><input type="checkbox"> Đã hủy</label>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-section-title">Thời gian</div>
+                        <label class="filter-option"><input type="radio" name="time" checked> Tháng này</label>
+                        <label class="filter-option"><input type="radio" name="time"> Tuần này</label>
+                        <label class="filter-option"><input type="radio" name="time"> Tùy chỉnh</label>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-section-title">Người tạo</div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <input type="text" placeholder="Chọn người tạo">
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-section-title">Người nhập</div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <input type="text" placeholder="Chọn người nhập">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content col -->
+            <div class="content-col">
+                <div class="toolbar">
+                    <div class="search-box">
+                        🔍 <input type="text" placeholder="Tìm theo mã phiếu nhập...">
+                    </div>
+                    <div class="toolbar-actions">
+                        <button class="btn" style="width:auto; padding:8px 14px; font-size:13px;">📥 Nhập hàng</button>
+                        <button class="btn btn-outline" style="width:auto; padding:8px 14px; font-size:13px;">📤 Xuất file</button>
+                        <button class="btn btn-outline" style="width:auto; padding:8px 12px;">⚙️</button>
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0; overflow:hidden;">
+                    <table class="table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width:36px;"><input type="checkbox"></th>
+                                <th style="width:28px;"></th>
+                                <th>Mã nhập hàng</th>
+                                <th>Mã đặt hàng nhập</th>
+                                <th>Thời gian</th>
+                                <th>Nhà cung cấp</th>
+                                <th class="text-right">Cần trả NCC</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background:#f0fdf4; font-weight:700;">
+                                <td colspan="6" style="color:var(--text-muted); font-size:12px;">Tổng cộng 3 phiếu</td>
+                                <td class="text-right" style="color:var(--primary);">25,750,000 đ</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td><span class="star-icon">☆</span></td>
+                                <td><strong style="color:var(--primary);">PN000005</strong></td>
+                                <td style="color:var(--text-muted);">—</td>
+                                <td style="font-size:12px; color:var(--text-muted);">14/10/2025 · 23:19</td>
+                                <td style="color:var(--text-muted);">—</td>
+                                <td class="text-right">0 đ</td>
+                                <td><span class="badge badge-warning">📄 Phiếu tạm</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td><span class="star-icon">☆</span></td>
+                                <td><strong style="color:var(--primary);">PN000002</strong></td>
+                                <td style="color:var(--text-muted);">—</td>
+                                <td style="font-size:12px; color:var(--text-muted);">07/10/2025 · 15:47</td>
+                                <td style="color:var(--text-muted);">—</td>
+                                <td class="text-right fw-bold">630,000 đ</td>
+                                <td><span class="badge badge-success">✓ Đã nhập hàng</span></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td><span class="star-icon">☆</span></td>
+                                <td><strong style="color:var(--primary);">PN000001</strong></td>
+                                <td style="color:var(--text-muted);">—</td>
+                                <td style="font-size:12px; color:var(--text-muted);">07/10/2025 · 15:08</td>
+                                <td><span style="font-weight:600;">NCC A</span> <span style="font-size:11px; color:var(--text-muted);">(NCC000001)</span></td>
+                                <td class="text-right fw-bold">12,990,000 đ</td>
+                                <td><span class="badge badge-success">✓ Đã nhập hàng</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-bar">
+                    Hiển thị
+                    <select><option>15 dòng</option><option>30 dòng</option></select>
+                    · Trang 1 / 1 · Tổng 3 bản ghi
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập – QuickMart POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="display:block; background:#0f172a;">
+    <video autoplay muted loop id="bg-video">
+        <source src="image/Nikeads.mp4" type="video/mp4">
+    </video>
+
+    <div class="login-wrapper">
+        <div class="login-brand">
+            <div class="store-badge">🏪 QuickMart POS System</div>
+            <h1>Quản lý<br>cửa hàng<br><span>tiện lợi.</span></h1>
+            <p>Hệ thống bán hàng & quản lý kho thông minh, nhanh chóng, dễ sử dụng dành cho cửa hàng tiện lợi.</p>
+        </div>
+
+        <div class="login-panel">
+            <div class="login-box">
+                <div class="logo-mark">🏪</div>
+                <h2>Xin chào!</h2>
+                <p>Vui lòng đăng nhập để tiếp tục</p>
+
+                <form action="dashboard.html">
+                    <div class="field-group">
+                        <label>Tên đăng nhập</label>
+                        <input type="text" placeholder="Nhập tên đăng nhập..." required>
+                    </div>
+                    <div class="field-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:20px;">
+                        <a href="#" style="font-size:12px; color: var(--primary); text-decoration:none; font-weight:600;">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" class="btn">Đăng nhập →</button>
+                </form>
+
+                <p style="text-align:center; margin-top:24px; font-size:12px; color:var(--text-muted);">
+                    QuickMart POS v2.0 · Phiên bản miễn phí
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

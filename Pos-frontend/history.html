@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử hóa đơn – QuickMart POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🏪</div>
+                <div>
+                    <span>QuickMart</span>
+                    <small>CONVENIENCE STORE</small>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-label">Chính</div>
+            <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="products.html"><span class="nav-icon">📥</span> Products</a>
+            <a href="pos.html"><span class="nav-icon">🛒</span> Bán hàng (POS)</a>
+            <a href="history.html" class="active"><span class="nav-icon">🧾</span> Lịch sử hóa đơn</a>
+            <div class="nav-label" style="margin-top:8px;">Báo cáo</div>
+            <a href="#"><span class="nav-icon">📈</span> Doanh thu</a>
+            <a href="#"><span class="nav-icon">📉</span> Tồn kho</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="index.html"><span class="nav-icon">🚪</span> Đăng xuất</a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px;">
+            <div>
+                <h1 style="font-size:22px; font-weight:800;">🧾 Lịch sử hóa đơn</h1>
+                <p style="color:var(--text-muted); font-size:13px; margin-top:3px;">Tháng 03/2026 · Tổng: 42 hóa đơn</p>
+            </div>
+            <button class="btn btn-outline" style="width:auto; padding:10px 16px; font-size:13px;">📤 Xuất Excel</button>
+        </div>
+
+        <!-- Summary mini stats -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px;">
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:6px;">Tổng doanh thu</div>
+                <div style="font-size:22px; font-weight:800; color:var(--primary);">12,850,000 đ</div>
+            </div>
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:6px;">Đơn thành công</div>
+                <div style="font-size:22px; font-weight:800; color:var(--success);">41</div>
+            </div>
+            <div class="card" style="text-align:center; padding:16px;">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:6px;">Đơn đã hủy</div>
+                <div style="font-size:22px; font-weight:800; color:var(--danger);">1</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap;">
+                <div class="search-box" style="max-width:280px;">
+                    🔍 <input type="text" placeholder="Tìm theo mã hóa đơn...">
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn btn-outline btn-sm">📅 Lọc theo ngày</button>
+                    <select style="padding:6px 10px; border:1.5px solid var(--border); border-radius:6px; font-size:13px; font-family:inherit; color:var(--text); background:white;">
+                        <option>Tất cả trạng thái</option>
+                        <option>Đã thanh toán</option>
+                        <option>Đã hủy</option>
+                    </select>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Hóa Đơn</th>
+                        <th>Thời gian</th>
+                        <th>Khách hàng / Ghi chú</th>
+                        <th>Sản phẩm</th>
+                        <th class="text-right">Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color:var(--primary);">#HD0042</strong></td>
+                        <td style="color:var(--text-muted); font-size:12px;">29/03/2026 · 09:15</td>
+                        <td>Khách lẻ</td>
+                        <td style="font-size:12px; color:var(--text-muted);">3 sản phẩm</td>
+                        <td class="text-right fw-bold">115,000 đ</td>
+                        <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        <td><button class="btn btn-outline btn-sm">Xem</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--primary);">#HD0041</strong></td>
+                        <td style="color:var(--text-muted); font-size:12px;">29/03/2026 · 08:30</td>
+                        <td>Mang đi – Cốc giấy</td>
+                        <td style="font-size:12px; color:var(--text-muted);">1 sản phẩm</td>
+                        <td class="text-right fw-bold">55,000 đ</td>
+                        <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        <td><button class="btn btn-outline btn-sm">Xem</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:var(--primary);">#HD0040</strong></td>
+                        <td style="color:var(--text-muted); font-size:12px;">28/03/2026 · 19:45</td>
+                        <td>Khách lẻ</td>
+                        <td style="font-size:12px; color:var(--text-muted);">5 sản phẩm</td>
+                        <td class="text-right fw-bold">210,000 đ</td>
+                        <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        <td><button class="btn btn-outline btn-sm">Xem</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#HD0039</strong></td>
+                        <td style="color:var(--text-muted); font-size:12px;">28/03/2026 · 18:20</td>
+                        <td>Khách quen (Anh Đạt)</td>
+                        <td style="font-size:12px; color:var(--text-muted);">1 sản phẩm</td>
+                        <td class="text-right" style="color:var(--text-muted);">39,000 đ</td>
+                        <td><span class="badge badge-danger">✕ Đã hủy</span></td>
+                        <td><button class="btn btn-outline btn-sm" style="color:var(--text-muted);">Xem</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pagination-bar" style="margin-top:14px;">
+                Hiển thị <select><option>15 dòng</option><option>30 dòng</option></select> · Trang 1 / 3
+            </div>
+        </div>
+    </div>
+</body>
+</html>

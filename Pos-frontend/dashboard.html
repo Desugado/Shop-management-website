@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard – QuickMart POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🏪</div>
+                <div>
+                    <span>QuickMart</span>
+                    <small>CONVENIENCE STORE</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-label">Chính</div>
+            <a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="products.html"><span class="nav-icon">📥</span> Products</a>
+            <a href="pos.html"><span class="nav-icon">🛒</span> Bán hàng (POS)</a>
+            <a href="history.html"><span class="nav-icon">🧾</span> Lịch sử hóa đơn</a>
+            <div class="nav-label" style="margin-top: 8px;">Báo cáo</div>
+            <a href="#">
+                <span class="nav-icon">📈</span> Doanh thu
+            </a>
+            <a href="#">
+                <span class="nav-icon">📉</span> Tồn kho
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="index.html">
+                <span class="nav-icon">🚪</span> Đăng xuất
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px;">
+            <div>
+                <h1 style="font-size:22px; font-weight:800;">Tổng quan hôm nay</h1>
+                <p style="color:var(--text-muted); font-size:13px; margin-top:3px;">Thứ Ba, 07/04/2026 · Chi nhánh Trung tâm</p>
+            </div>
+            <button class="btn" style="width:auto; padding:10px 18px; font-size:13px;">
+                + Tạo đơn hàng mới
+            </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-icon teal">💰</div>
+                <div class="stat-body">
+                    <div class="stat-label">Doanh thu</div>
+                    <div class="stat-value" id="totalRevenue">4.25M</div>
+                    <div class="stat-delta">↑ 12% so hôm qua</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">🧾</div>
+                <div class="stat-body">
+                    <div class="stat-label">Đơn hàng</div>
+                    <div class="stat-value" id="totalOrders">84</div>
+                    <div class="stat-delta">↑ 7 đơn so hôm qua</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon yellow">👥</div>
+                <div class="stat-body">
+                    <div class="stat-label">Khách hàng</div>
+                    <div class="stat-value">61</div>
+                    <div class="stat-delta">↑ 5% so hôm qua</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pink">📦</div>
+                <div class="stat-body">
+                    <div class="stat-label">Sắp hết hàng</div>
+                    <div class="stat-value" id="lowStock">3</div>
+                    <div class="stat-delta down">⚠️ Cần nhập thêm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two columns -->
+        <div style="display:grid; grid-template-columns: 1fr 340px; gap:20px;">
+
+            <!-- Recent orders -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <h3 style="font-size:15px; font-weight:800;">Đơn hàng gần đây</h3>
+                    <a href="history.html" style="font-size:12px; color:var(--primary); font-weight:700; text-decoration:none;">Xem tất cả →</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã HĐ</th>
+                            <th>Thời gian</th>
+                            <th>Khách hàng</th>
+                            <th class="text-right">Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#HD0042</strong></td>
+                            <td style="color:var(--text-muted); font-size:12px;">09:15</td>
+                            <td>Khách lẻ</td>
+                            <td class="text-right fw-bold">115,000 đ</td>
+                            <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#HD0041</strong></td>
+                            <td style="color:var(--text-muted); font-size:12px;">08:30</td>
+                            <td>Mang đi</td>
+                            <td class="text-right fw-bold">55,000 đ</td>
+                            <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#HD0040</strong></td>
+                            <td style="color:var(--text-muted); font-size:12px;">Hôm qua</td>
+                            <td>Khách lẻ</td>
+                            <td class="text-right fw-bold">210,000 đ</td>
+                            <td><span class="badge badge-success">✓ Đã thanh toán</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#HD0039</strong></td>
+                            <td style="color:var(--text-muted); font-size:12px;">Hôm qua</td>
+                            <td>Anh Đạt</td>
+                            <td class="text-right fw-bold">39,000 đ</td>
+                            <td><span class="badge badge-danger">✕ Đã hủy</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Low stock -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <h3 style="font-size:15px; font-weight:800;">⚠️ Sắp hết hàng</h3>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:12px; padding:10px; background:#fef2f2; border-radius:8px; border-left:3px solid var(--danger);">
+                        <span style="font-size:24px;">🧃</span>
+                        <div style="flex:1;">
+                            <div style="font-weight:700; font-size:13px;">Nước cam ép</div>
+                            <div style="font-size:11px; color:var(--danger); font-weight:600;">Còn: 4 hộp</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; padding:10px; background:#fffbeb; border-radius:8px; border-left:3px solid var(--warning);">
+                        <span style="font-size:24px;">🍜</span>
+                        <div style="flex:1;">
+                            <div style="font-weight:700; font-size:13px;">Mì ly Hảo Hảo</div>
+                            <div style="font-size:11px; color:var(--warning); font-weight:600;">Còn: 11 gói</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; padding:10px; background:#fffbeb; border-radius:8px; border-left:3px solid var(--warning);">
+                        <span style="font-size:24px;">☕</span>
+                        <div style="flex:1;">
+                            <div style="font-weight:700; font-size:13px;">Cà phê G7</div>
+                            <div style="font-size:11px; color:var(--warning); font-weight:600;">Còn: 15 gói</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="products.html" style="display:block; text-align:center; margin-top:14px; font-size:12px; color:var(--primary); font-weight:700; text-decoration:none;">Xem danh sách hàng hóa →</a>
+            </div>
+
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

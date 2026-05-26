@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+*.log
+.vscode/settings.json
+Pos-frontend/image/
+backend/.env.local
